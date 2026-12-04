@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Download</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #111;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+#start {
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #151515;
+    color: white;
+    text-align: center;
+}
+
+.panel {
+    padding: 35px;
+}
+
+button {
+    border: 0;
+    padding: 18px 40px;
+    border-radius: 10px;
+    background: #1685ed;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#glitch {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    overflow: hidden;
+}
+
+.line {
+    position: absolute;
+    width: 100%;
+    background: white;
+    animation: flicker 0.08s infinite;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.1; transform: translateX(-15px); }
+    50% { opacity: 0.9; transform: translateX(15px); }
+    100% { opacity: 0.3; transform: translateX(-5px); }
+}
+
+#glitchCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#reveal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #fff1d6, #ffbd78, #ffe6bb);
+    color: #803b19;
+    text-align: center;
+    padding: 30px 15px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#reveal h1 {
+    font-size: clamp(35px, 10vw, 65px);
+}
+
+#reveal img {
+    max-width: 95%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+#reveal p {
+    font-size: 23px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+    <div class="panel">
+        <h2>📦 Special Download</h2>
+        <p>Your special gift is ready!</p>
+        <br>
+        <button onclick="begin()">⬇ DOWNLOAD</button>
+    </div>
+</div>
+
+<div id="glitch">
+    <canvas id="glitchCanvas"></canvas>
+</div>
+
+<div id="reveal">
+    <h1>❤️ Happy Father's Day! ❤️</h1>
+    <img src="1.jpg" alt="Father's Day picture">
+    <p>Love you, Dad! ❤️</p>
+</div>
+
+<script>
+const canvas = document.getElementById("glitchCanvas");
+const ctx = canvas.getContext("2d");
+
+let animation;
+
+function drawGlitch() {
+    const w = canvas.width = window.innerWidth;
+    const h = canvas.height = window.innerHeight;
+
+    ctx.fillStyle = "#050505";
+    ctx.fillRect(0, 0, w, h);
+
+    for (let i = 0; i < 100; i++) {
+        const y = Math.random() * h;
+        const height = Math.random() * 12 + 1;
+
+        const colors = [
+            "#ffffff", "#ff0000", "#00ffff",
+            "#ff00ff", "#00ff00", "#222222",
+            "#888888"
+        ];
+
+        ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+        ctx.fillRect(
+            Math.random() * w * 0.3,
+            y,
+            Math.random() * w,
+            height
+        );
+    }
+
+    for (let i = 0; i < 12; i++) {
+        ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.25})`;
+        ctx.fillRect(0, Math.random() * h, w, Math.random() * 3);
+    }
+
+    if (Math.random() > 0.5) {
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, Math.random() * h, w, Math.random() * 35);
+    }
+
+    animation = requestAnimationFrame(drawGlitch);
+}
+
+async function begin() {
+    try {
+        await document.documentElement.requestFullscreen();
+    } catch(e) {}
+
+    document.getElementById("start").style.display = "none";
+    document.getElementById("glitch").style.display = "block";
+
+    drawGlitch();
+
+    setTimeout(() => {
+        cancelAnimationFrame(animation);
+
+        document.getElementById("glitch").style.display = "none";
+        document.getElementById("reveal").style.display = "flex";
+
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
